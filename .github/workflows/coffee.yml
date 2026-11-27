@@ -1,0 +1,41 @@
+name: Coffee cask
+
+on:
+  push:
+    branches: ["**"]
+    paths:
+      - Casks/coffee.rb
+      - .github/workflows/coffee.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  install:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-15, macos-15-intel]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    env:
+      HOMEBREW_NO_AUTO_UPDATE: "1"
+    steps:
+      - name: Install the cask from this commit
+        run: |
+          brew tap arazgray/tap
+          tap="$(brew --repository arazgray/tap)"
+          git -C "$tap" fetch origin "$GITHUB_SHA"
+          git -C "$tap" checkout --detach FETCH_HEAD
+          brew install --cask --appdir="$RUNNER_TEMP/Applications" arazgray/tap/coffee
+
+      - name: Verify the installed app and decode a video
+        run: |
+          app="$RUNNER_TEMP/Applications/Coffee.app"
+          coffee="$app/Contents/MacOS/Coffee"
+          codesign --verify --strict "$app"
+          "$coffee" --version
+          ffmpeg -v error -f lavfi -i color=s=64x48:d=1 -c:v mpeg4 "$RUNNER_TEMP/video.mp4"
+          "$coffee" --smoke-test "$RUNNER_TEMP/video.mp4"
+          test -e "$(brew --prefix libheif)/lib/libheif.1.dylib"
