@@ -1,9 +1,9 @@
 cask "coffee" do
   arch arm: "arm64", intel: "x86_64"
 
-  version "1.7.0"
-  sha256 arm:   "d2016f6a755407efbb2accfbfdd2e19ebd9153ab2501986d7dc99f69613e721b",
-         intel: "560a73df28099adda72b7d3f1340b0dbd7a85292e636f93cedc01df54cc08b36"
+  version "1.8.0"
+  sha256 arm:   "a813d45b1a8a5618f14ad751701d7735e9d70ce851e9ab614c26e9abc7fdabe0",
+         intel: "4e620e5e84821a56d63be33903deceeda26bf7683eb5311f250b5802e9866d40"
 
   url "https://github.com/arazgray/coffee/releases/download/v#{version.major_minor}/coffee-#{version}-macos-#{arch}.zip"
   name "Coffee"
