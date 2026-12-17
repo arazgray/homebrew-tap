@@ -1,11 +1,12 @@
 cask "coffee" do
   arch arm: "arm64", intel: "x86_64"
 
-  version "1.17.0"
-  sha256 arm:   "76410e9319160841370549ce2379a3d01e17b6dde60e3d7f715d69ff627ad48b",
-         intel: "6ad11820a50d1af625f227d4e4d2ede2630ee9416c74b6882e2702db71044f25"
+  version "1.17.1"
+  sha256 arm:   "291262c711722939d28c6723d33b26ddf0f6109fc9f7e050d93a1c66c940da6c",
+         intel: "ca224abf46dc8fdf52947dab4fdf7860679653970e34df52caa71a3ba22c8d3e"
 
-  url "https://github.com/arazgray/coffee/releases/download/v#{version.major_minor}/coffee-#{version}-macos-#{arch}.zip"
+  release_tag = version.to_s.end_with?(".0") ? version.major_minor : version
+  url "https://github.com/arazgray/coffee/releases/download/v#{release_tag}/coffee-#{version}-macos-#{arch}.zip"
   name "Coffee"
   desc "Native player for video, music, and photos"
   homepage "https://github.com/arazgray/coffee"
